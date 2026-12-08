@@ -518,3 +518,202 @@ body {
   .char.active, .trophy, .hole.playable .hole-inner, .score-chip.active .turn-dot { animation: none; }
   .fly-seed { transition: none; }
 }
+
+/* ============================================================
+   SUSUNAN ULANG: panggung penuh seperti gambar referensi
+   (desktop >=1021px) + elemen pendukung tampilan HP
+   ============================================================ */
+
+/* Elemen yang hanya tampil di mode panggung penuh */
+.c-decor, .c-ground, .c-hills, .bar-bush, .burst { display: none; }
+
+.scenegame { width: 100%; }
+
+/* Ikon kecil di samping langkah Cara Bermain */
+.step-icon { flex: none; width: 38px; margin-left: auto; position: relative; align-self: center; }
+.step-icon img { width: 100%; display: block; }
+.step-arrow { position: absolute; top: -8px; right: -5px; width: 17px; height: 17px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.3)); }
+.step-bowl {
+  display: block; width: 36px; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #6d3f10 0 40%, #a8641c 45% 60%, #d9a84e 64% 78%, #8d5524 82% 100%);
+  border: 2px solid #6d3f10;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.45), 0 2px 3px rgba(0,0,0,.25);
+}
+.steps li { position: relative; z-index: 1; }
+.panel { padding-bottom: 30px; }
+
+/* Daun dekorasi sudut panel */
+.panel-bush { position: absolute; bottom: -4px; width: 35%; z-index: 0; pointer-events: none; }
+.pb-left { left: -8px; }
+.pb-right { right: -8px; transform: scaleX(-1); }
+
+/* Kotak aturan tambahan di kartu mulai */
+.card-rules {
+  text-align: left;
+  background: rgba(255, 255, 255, .5);
+  border: 2px dashed #d9b45f; border-radius: 12px;
+  padding: 10px 14px; margin: 0 0 18px;
+  font-size: 14px; font-weight: 600; line-height: 1.5;
+}
+.card-rules p { margin: 3px 0; }
+.card-rules strong { color: var(--wood-dark); }
+
+/* ---------- Mode panggung penuh (desktop) ---------- */
+@media (min-width: 1021px) {
+  body { justify-content: center; }
+
+  /* Latar fixed versi HP dimatikan; panggung membawa latarnya sendiri */
+  .scene-bg .hills, .scene-bg .ground, .scene-bg .decor { display: none; }
+  .fg-bush { display: none; }
+
+  .scenegame {
+    position: relative;
+    z-index: 1;
+    width: min(1440px, 100%, 149dvh);
+    aspect-ratio: 1536 / 1024;
+    margin: auto;
+    container-type: inline-size;
+    filter: drop-shadow(0 10px 30px rgba(40, 70, 20, .25));
+  }
+
+  /* Tanah, bukit, jalan, dan dekorasi di dalam panggung */
+  .c-ground {
+    display: block; position: absolute; left: 0; right: 0; bottom: 0;
+    height: 35%; z-index: 0;
+    background: linear-gradient(180deg, #a9e07d 0%, #79bd52 55%, #548c33 100%);
+  }
+  .c-ground::before {
+    content: ""; position: absolute; left: 50%; bottom: -34%;
+    width: 56%; height: 78%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at 50% 38%, #f4e2b2 0%, #e8cc8d 60%, rgba(232,204,141,0) 71%);
+    border-radius: 50%;
+  }
+  .c-hills {
+    display: block; position: absolute; left: 0; right: 0; bottom: 17%;
+    width: 100%; height: 20%; z-index: 0;
+  }
+  .c-decor { display: block; position: absolute; z-index: 0; pointer-events: none; }
+  .c-house { left: 6%; top: 6.5%; width: 27.5%; }
+  .c-hut { left: 86.3%; top: 23%; width: 12.8%; }
+  .c-tree-tr { right: -1.5%; top: -1%; width: 19%; }
+  .c-tree-tl { left: -2%; top: 3.5%; width: 11%; transform: scaleX(-1); opacity: .95; }
+
+  /* Header: chip avatar tumpang-tindih di atas papan nama kayu */
+  .topbar {
+    position: absolute; inset: 0; display: block;
+    padding: 0; z-index: 7; pointer-events: none;
+  }
+  .score-chip {
+    position: absolute; top: 2.4%; width: 25.5%; height: 15.5%;
+    min-width: 0; padding: 0;
+    background: none; border: none; box-shadow: none;
+  }
+  .chip-p1 { left: .6%; }
+  .chip-p2 { right: .6%; flex-direction: unset; padding: 0; }
+  .score-chip .avatar {
+    position: absolute; top: 0; width: 43%; height: auto; aspect-ratio: 1;
+    z-index: 2; border-width: .35cqw;
+  }
+  .chip-p1 .avatar { left: 0; }
+  .chip-p2 .avatar { right: 0; left: auto; }
+  .score-chip .chip-text {
+    position: absolute; top: 15%; height: 72%; width: 74%;
+    background: linear-gradient(180deg, #b06a28, #8a4d16);
+    border: .45cqw solid #6d3a0d; border-radius: 1.1cqw;
+    box-shadow: 0 .5cqw 1.2cqw rgba(70,40,0,.35), inset 0 .2cqw 0 rgba(255,255,255,.35);
+    padding: 0 1cqw; justify-content: center;
+    transition: box-shadow .3s ease;
+  }
+  .chip-p1 .chip-text { left: 26%; padding-left: 5.4cqw; }
+  .chip-p2 .chip-text { right: 26%; left: auto; padding-right: 5.4cqw; text-align: right; }
+  .chip-p2 .chip-score { flex-direction: row-reverse; }
+  .chip-name { font-size: 1.75cqw; }
+  .chip-score { font-size: 2.5cqw; gap: .6cqw; }
+  .chip-score img { width: 2.5cqw; }
+  .score-chip.active { background: none; box-shadow: none; }
+  .score-chip.active .chip-text {
+    box-shadow: 0 0 0 .35cqw #ffee58, 0 0 2.2cqw .5cqw rgba(255,235,59,.8), 0 .5cqw 1.2cqw rgba(70,40,0,.35);
+  }
+  .score-chip.active .avatar { box-shadow: 0 0 0 .3cqw #ffee58, 0 0 1.8cqw rgba(255,235,59,.85); }
+  .turn-dot { top: -.9cqw; width: 1.6cqw; height: 1.6cqw; border-width: .35cqw; }
+  .chip-p1 .turn-dot { left: 30%; }
+  .chip-p2 .turn-dot { right: 30%; left: auto; }
+
+  .logo {
+    position: absolute; top: .5%; left: 50%;
+    transform: translateX(-50%);
+    width: 34.5%; margin: 0; z-index: 7;
+  }
+
+  /* Panggung utama mengisi seluruh kanvas */
+  .stage { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; margin: 0; }
+
+  .panel { margin: 0; padding: 3.6cqw 1.1cqw 1.2cqw; }
+  .panel-title { font-size: 1.55cqw; padding: .55cqw 1.6cqw; top: -1.55cqw; border-width: .3cqw; }
+  .panel-left { position: absolute; left: .7%; top: 37.3%; width: 18.6%; height: 39.2%; z-index: 5; }
+  .panel-right { position: absolute; right: .7%; top: 37.3%; width: 13.9%; height: 33.7%; z-index: 5; padding: 3.4cqw .9cqw 1cqw; }
+  .steps li { font-size: 1.14cqw; gap: .7cqw; margin-bottom: 1.15cqw; }
+  .step-num { width: 2cqw; height: 2cqw; font-size: 1.3cqw; border-width: .25cqw; }
+  .step-icon { width: 3.7cqw; }
+  .step-arrow { width: 1.5cqw; height: 1.5cqw; top: -.7cqw; right: -.45cqw; }
+  .step-bowl { width: 3.4cqw; border-width: .25cqw; }
+  .score-row { padding: .55cqw .8cqw; margin-bottom: .9cqw; border-width: .25cqw; border-radius: 1cqw; }
+  .score-row img { width: 3.4cqw; }
+  .score-label { font-size: 1.18cqw; }
+  .score-bar { font-size: 1.9cqw; min-width: 5.2cqw; padding: .1cqw 0 .25cqw; }
+  .total-note { font-size: .98cqw; }
+  .panel-bush { width: 36%; }
+
+  /* Arena: karakter besar, gelembung, papan */
+  .arena { position: absolute; inset: 0; padding: 0; z-index: 2; }
+  .char-girl { left: 21.8%; top: 16.8%; width: 25.6%; z-index: 2; }
+  .char-boy { left: 59.3%; top: 15.2%; width: 24.8%; z-index: 2; }
+  .board-wrap { position: absolute; left: 14.6%; top: 44.6%; width: 73.6%; margin: 0; z-index: 3; }
+
+  .bubble {
+    left: 58.3%; top: 27%; width: 18.2%; max-width: none;
+    transform: translateX(-50%);
+    padding: 1.15cqw 1.2cqw 1.35cqw;
+    border-width: .35cqw; border-radius: 2.4cqw; z-index: 6;
+  }
+  .bubble p { font-size: 1.62cqw; }
+  .bubble::after { left: 24%; bottom: -.85cqw; width: 1.5cqw; height: 1.5cqw; border-width: .35cqw; }
+  .burst { display: block; position: absolute; top: -1.9cqw; left: 50%; transform: translateX(-50%); width: 3.6cqw; height: 1.7cqw; }
+  .burst i {
+    position: absolute; left: 50%; bottom: 0; width: .55cqw; height: 1.5cqw;
+    border-radius: 1cqw; background: #ffd54f;
+    box-shadow: 0 0 .5cqw rgba(255,213,79,.9);
+  }
+  .burst i:nth-child(1) { transform: translateX(-50%) rotate(-32deg); transform-origin: 50% 100%; }
+  .burst i:nth-child(2) { transform: translateX(-50%) translateY(-.35cqw); }
+  .burst i:nth-child(3) { transform: translateX(-50%) rotate(32deg); transform-origin: 50% 100%; }
+
+  /* Bilah bawah: papan kayu dengan tombol di atasnya */
+  .bottom-bar {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 13.8%; margin: 0; padding: 0; display: block; z-index: 8;
+  }
+  .bar-bush { display: block; position: absolute; bottom: -.5cqw; width: 15cqw; z-index: 1; opacity: .96; pointer-events: none; }
+  .bb-left { left: -1cqw; }
+  .bb-right { right: -1cqw; transform: scaleX(-1); }
+  .bottom-bar .round-btn {
+    position: absolute; top: auto; bottom: calc(50% - 3.4cqw);
+    width: 6.8cqw; height: 6.8cqw; z-index: 2; border-width: .35cqw;
+  }
+  .bottom-bar .round-btn svg { width: 46%; height: 46%; }
+  .home-btn { left: 3.4%; }
+  .sound-btn { left: 11.4%; }
+  .restart-btn { left: 76.4%; }
+  .bottom-bar .hint-pill {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    top: 11%; height: 78%; width: 37.5%; max-width: none; flex: none;
+    padding: 0 1.6cqw; font-size: 1.5cqw; border-width: .4cqw; border-radius: 2cqw; z-index: 2;
+  }
+  .hint-icon { width: 3.4cqw; height: 3.4cqw; font-size: 2.2cqw; }
+  .bottom-bar .finish-btn {
+    position: absolute; left: 85.2%; top: 11%; height: 78%; width: 13.4%;
+    padding: 0; font-size: 1.85cqw; border-width: .35cqw; z-index: 2;
+    display: flex; align-items: center; justify-content: center; gap: .4em;
+  }
+}

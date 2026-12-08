@@ -100,6 +100,7 @@ cut('house.png',  (384, 786, 740, 1010), lambda c: grab_mask(c, (14, 12, 14, 16)
 cut('hut.png',    (714, 796, 1008, 1010), lambda c: grab_mask(c, (12, 12, 12, 14)))
 cut('tree.png',   (974, 798, 1202, 1012), lambda c: grab_mask(c, (38, 14, 38, 36)))
 cut('bushes.png', (1188, 858, 1536, 1010), lambda c: grab_mask(c, (12, 12, 12, 12)))
+cut('tree-top.png', (978, 798, 1202, 940), lambda c: grab_mask(c, (26, 10, 26, 16)))  # kanopi saja untuk sudut atas
 
 # --- avatar: persegi apa adanya, dipotong lingkaran lewat CSS ---
 cut_plain('avatar-girl.png', (1224, 26, 1380, 180))
